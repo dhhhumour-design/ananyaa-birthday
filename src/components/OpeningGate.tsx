@@ -41,7 +41,7 @@ export const OpeningGate: React.FC<OpeningGateProps> = ({
       }`}
     >
       {/* Main Glass Card */}
-      <div className="liquid-glass pointer-events-auto relative w-full max-w-sm rounded-3xl p-8 sm:p-10 text-center shadow-2xl shadow-rose-900/10 border border-white/80 animate-soft-float">
+      <div className="liquid-glass liquid-sheen overflow-hidden pointer-events-auto relative w-full max-w-sm rounded-3xl p-8 sm:p-10 text-center shadow-2xl shadow-rose-900/10 border border-white/80 animate-soft-float">
         {/* Soft Specular Light Flare */}
         <div className="absolute -top-12 left-1/2 -translate-x-1/2 w-28 h-28 bg-rose-300/30 rounded-full blur-2xl pointer-events-none" />
 

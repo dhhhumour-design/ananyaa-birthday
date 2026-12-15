@@ -44,7 +44,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         <div className="absolute -inset-2.5 rounded-3xl bg-gradient-to-r from-rose-400/40 via-amber-300/40 to-pink-400/40 blur-xl opacity-80 group-hover:opacity-100 transition-opacity duration-500 animate-pulse-glow" />
 
         {/* Outer Glass Bezel */}
-        <div className="liquid-glass relative p-2.5 sm:p-3 rounded-3xl shadow-2xl shadow-rose-950/15 border border-white/90 animate-soft-float">
+        <div className="liquid-glass liquid-sheen overflow-hidden relative p-2.5 sm:p-3 rounded-3xl shadow-2xl shadow-rose-950/15 border border-white/90 animate-soft-float">
           {/* Portrait Container with Vaishuuuu's Real Photo */}
           <div className="relative w-72 h-72 sm:w-80 sm:h-80 rounded-2xl overflow-hidden bg-gradient-to-br from-rose-100/90 via-pink-50 to-amber-50 shadow-inner flex items-center justify-center">
             <ProgressiveImage

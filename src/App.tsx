@@ -19,6 +19,7 @@ import { sound } from './utils/audio';
 export default function App() {
   const [isUnlocked, setIsUnlocked] = useState(false);
   const [isPlayingMusic, setIsPlayingMusic] = useState(false);
+  const [showMagicBanner, setShowMagicBanner] = useState(false);
   const confettiRef = useRef<ConfettiHandle | null>(null);
   const balloonsRef = useRef<FloatingBalloonsHandle | null>(null);
 
@@ -32,7 +33,16 @@ export default function App() {
 
   const handleUnlock = () => {
     setIsUnlocked(true);
+    setShowMagicBanner(true);
     sound.playSparkle();
+    // Second celebratory burst of confetti + bottom-up balloons & magical hearts right as world appears
+    setTimeout(() => {
+      confettiRef.current?.burst(window.innerWidth / 2, window.innerHeight * 0.35);
+      balloonsRef.current?.launchShower();
+    }, 180);
+    setTimeout(() => {
+      setShowMagicBanner(false);
+    }, 4000);
   };
 
   const handleToggleMusic = () => {
@@ -79,6 +89,20 @@ export default function App() {
 
       {/* Floating Ambient Music Controller */}
       <MusicController isPlaying={isPlayingMusic} onToggle={handleToggleMusic} />
+
+      {/* Magical Liquid-Glass Birthday Celebration Toast on Unlock */}
+      {showMagicBanner && (
+        <div
+          className="fixed top-20 left-1/2 z-50 pointer-events-none animate-magic-banner"
+          aria-live="polite"
+        >
+          <div className="liquid-glass liquid-sheen overflow-hidden px-5 py-2.5 rounded-full border border-white/90 shadow-xl shadow-rose-500/20 flex items-center gap-2 whitespace-nowrap">
+            <span className="text-sm sm:text-base font-serif font-bold text-rose-950">
+              Happy Birthday Vaishuuuu! 🎂💗✨
+            </span>
+          </div>
+        </div>
+      )}
 
       {/* Opening Gate (First Prompt Step) */}
       {!isUnlocked && (

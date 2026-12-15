@@ -39,7 +39,7 @@ export const SurpriseGift: React.FC<SurpriseGiftProps> = ({ onBurstConfetti }) =
       {/* Interactive Gift Card */}
       <div
         onClick={handleOpenGift}
-        className="liquid-glass relative rounded-3xl p-8 sm:p-10 shadow-xl shadow-rose-950/10 border border-white/90 cursor-pointer group transition-all duration-300 hover:scale-[1.02]"
+        className="liquid-glass liquid-sheen overflow-hidden relative rounded-3xl p-8 sm:p-10 shadow-xl shadow-rose-950/10 border border-white/90 cursor-pointer group transition-all duration-300 hover:scale-[1.02]"
       >
         {/* Glowing Background Core */}
         <div

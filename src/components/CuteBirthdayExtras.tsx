@@ -99,7 +99,7 @@ export const CuteBirthdayExtras: React.FC<CuteBirthdayExtrasProps> = ({
       </div>
 
       {/* Main Wish Jar Card */}
-      <div className="liquid-glass rounded-3xl p-6 sm:p-8 shadow-xl shadow-rose-950/10 border border-white/90 text-center">
+      <div className="liquid-glass liquid-sheen overflow-hidden relative rounded-3xl p-6 sm:p-8 shadow-xl shadow-rose-950/10 border border-white/90 text-center">
         {/* Handcrafted SVG Glass Wish Jar */}
         <button
           type="button"

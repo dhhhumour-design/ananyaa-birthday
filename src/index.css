@@ -15,26 +15,42 @@
   }
 }
 
-/* Custom Liquid Glass Styles */
+/* Custom Liquid Glass Styles with Living Specular Shimmer */
 .liquid-glass {
-  background: rgba(255, 255, 255, 0.65);
-  backdrop-filter: blur(24px) saturate(180%);
-  -webkit-backdrop-filter: blur(24px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, 0.75);
-  box-shadow: 
-    0 10px 30px -5px rgba(225, 29, 72, 0.08),
-    0 0 0 1px rgba(255, 255, 255, 0.6) inset,
-    0 1px 2px 0 rgba(255, 255, 255, 0.9) inset;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.78) 0%,
+    rgba(255, 241, 244, 0.62) 45%,
+    rgba(255, 251, 238, 0.72) 75%,
+    rgba(255, 255, 255, 0.8) 100%
+  );
+  background-size: 220% 220%;
+  animation: liquidSurfaceFlow 10s ease-in-out infinite;
+  backdrop-filter: blur(26px) saturate(190%);
+  -webkit-backdrop-filter: blur(26px) saturate(190%);
+  border: 1px solid rgba(255, 255, 255, 0.82);
+  box-shadow:
+    0 14px 36px -6px rgba(225, 29, 72, 0.11),
+    0 4px 16px -4px rgba(251, 113, 133, 0.08),
+    0 0 0 1px rgba(255, 255, 255, 0.65) inset,
+    0 2px 4px 0 rgba(255, 255, 255, 0.95) inset;
 }
 
 .liquid-glass-subtle {
-  background: rgba(255, 255, 255, 0.45);
-  backdrop-filter: blur(16px) saturate(160%);
-  -webkit-backdrop-filter: blur(16px) saturate(160%);
-  border: 1px solid rgba(255, 255, 255, 0.6);
-  box-shadow: 
-    0 8px 24px -4px rgba(244, 63, 94, 0.05),
-    0 1px 0 0 rgba(255, 255, 255, 0.8) inset;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.56) 0%,
+    rgba(255, 245, 247, 0.42) 50%,
+    rgba(255, 255, 255, 0.58) 100%
+  );
+  background-size: 200% 200%;
+  animation: liquidSurfaceFlow 12s ease-in-out infinite;
+  backdrop-filter: blur(18px) saturate(170%);
+  -webkit-backdrop-filter: blur(18px) saturate(170%);
+  border: 1px solid rgba(255, 255, 255, 0.68);
+  box-shadow:
+    0 8px 24px -4px rgba(244, 63, 94, 0.07),
+    0 1px 0 0 rgba(255, 255, 255, 0.85) inset;
 }
 
 .liquid-glass-dark {
@@ -46,13 +62,39 @@
 }
 
 .liquid-pill {
-  background: rgba(255, 255, 255, 0.85);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.9);
-  box-shadow: 
-    0 4px 14px -2px rgba(225, 29, 72, 0.12),
-    0 1px 1px 0 rgba(255, 255, 255, 1) inset;
+  position: relative;
+  background: linear-gradient(
+    120deg,
+    rgba(255, 255, 255, 0.92) 0%,
+    rgba(255, 241, 244, 0.84) 50%,
+    rgba(255, 255, 255, 0.94) 100%
+  );
+  background-size: 200% 200%;
+  animation: liquidSurfaceFlow 8s ease-in-out infinite;
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.94);
+  box-shadow:
+    0 6px 18px -3px rgba(225, 29, 72, 0.14),
+    0 1px 2px 0 rgba(255, 255, 255, 1) inset;
+}
+
+/* Liquid Glass Specular Glare Sweep (apply to overflow-hidden glass cards) */
+.liquid-sheen::after {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  width: 55%;
+  background: linear-gradient(
+    105deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.42) 48%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: translate3d(-160%, 0, 0) rotate(12deg);
+  animation: liquidSheenSweep 7.5s cubic-bezier(0.25, 0.1, 0.25, 1) infinite;
+  pointer-events: none;
+  z-index: 1;
 }
 
 .glow-rose {
@@ -65,6 +107,33 @@
 
 .glow-champagne {
   box-shadow: 0 0 25px 0 rgba(253, 230, 138, 0.45);
+}
+
+@keyframes liquidSurfaceFlow {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes liquidSheenSweep {
+  0%, 55% {
+    transform: translate3d(-160%, 0, 0) rotate(12deg);
+    opacity: 0;
+  }
+  65% {
+    opacity: 0.9;
+  }
+  92% {
+    transform: translate3d(340%, 0, 0) rotate(12deg);
+    opacity: 0.7;
+  }
+  100% {
+    transform: translate3d(340%, 0, 0) rotate(12deg);
+    opacity: 0;
+  }
 }
 
 /* Subtle Floating Animations */
@@ -125,29 +194,50 @@
   }
 }
 
-@keyframes balloonRise {
+/* Balloons strictly start below the bottom edge and float smoothly upward */
+@keyframes balloonRiseUp {
   0% {
-    transform: translate3d(0, 112vh, 0);
+    transform: translate3d(0, 0, 0) scale(0.92);
     opacity: 0;
   }
-  8% {
+  6% {
+    opacity: 0.96;
+  }
+  88% {
     opacity: 0.92;
   }
-  90% {
-    opacity: 0.88;
-  }
   100% {
-    transform: translate3d(0, -24vh, 0);
+    transform: translate3d(0, -138vh, 0) scale(1.03);
     opacity: 0;
   }
 }
 
 @keyframes balloonSway {
   0%, 100% {
-    transform: translateX(0px) rotate(-3deg);
+    transform: translateX(-10px) rotate(-3.5deg);
   }
   50% {
-    transform: translateX(18px) rotate(3.5deg);
+    transform: translateX(14px) rotate(3.5deg);
+  }
+}
+
+/* Cute magical hearts rising from bottom with gentle twinkle & scale */
+@keyframes magicalHeartRise {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.5) rotate(-8deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.95;
+    transform: translate3d(10px, -16vh, 0) scale(1.05) rotate(6deg);
+  }
+  55% {
+    opacity: 0.85;
+    transform: translate3d(-14px, -68vh, 0) scale(0.98) rotate(-8deg);
+  }
+  100% {
+    transform: translate3d(12px, -128vh, 0) scale(0.8) rotate(10deg);
+    opacity: 0;
   }
 }
 
@@ -162,6 +252,21 @@
   }
   100% {
     transform: translate(-50%, -56px) scale(0.98);
+    opacity: 0;
+  }
+}
+
+@keyframes magicBannerPop {
+  0% {
+    transform: translate(-50%, -16px) scale(0.9);
+    opacity: 0;
+  }
+  15%, 82% {
+    transform: translate(-50%, 0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -10px) scale(0.96);
     opacity: 0;
   }
 }
@@ -184,24 +289,37 @@
 }
 
 .animate-balloon-rise {
-  animation: balloonRise var(--rise-duration, 16s) linear infinite;
-  animation-delay: var(--rise-delay, 0s);
+  animation: balloonRiseUp var(--rise-duration, 14s) linear var(--rise-delay, 0s) infinite both;
   will-change: transform, opacity;
 }
 
 .animate-balloon-rise-once {
-  animation: balloonRise var(--rise-duration, 11s) linear forwards;
-  animation-delay: var(--rise-delay, 0s);
+  animation: balloonRiseUp var(--rise-duration, 9.5s) cubic-bezier(0.22, 0.61, 0.36, 1) var(--rise-delay, 0s) 1 both;
   will-change: transform, opacity;
 }
 
 .animate-balloon-sway {
-  animation: balloonSway var(--sway-duration, 4.5s) ease-in-out infinite;
+  animation: balloonSway var(--sway-duration, 4.2s) ease-in-out infinite;
   will-change: transform;
+}
+
+.animate-heart-rise-once {
+  animation: magicalHeartRise var(--heart-duration, 6.5s) ease-out var(--heart-delay, 0s) 1 both;
+  will-change: transform, opacity;
+}
+
+.animate-heart-rise-loop {
+  animation: magicalHeartRise var(--heart-duration, 10.5s) ease-in-out var(--heart-delay, 0s) infinite both;
+  will-change: transform, opacity;
 }
 
 .animate-pop-toast {
   animation: popToastFloat 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.animate-magic-banner {
+  animation: magicBannerPop 3.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   will-change: transform, opacity;
 }
 
@@ -223,6 +341,10 @@
 
 /* Reduced motion preference */
 @media (prefers-reduced-motion: reduce) {
+  .liquid-glass,
+  .liquid-glass-subtle,
+  .liquid-pill,
+  .liquid-sheen::after,
   .animate-soft-float,
   .animate-float-slow,
   .animate-pulse-glow,
@@ -230,7 +352,10 @@
   .animate-balloon-rise,
   .animate-balloon-rise-once,
   .animate-balloon-sway,
+  .animate-heart-rise-once,
+  .animate-heart-rise-loop,
   .animate-pop-toast,
+  .animate-magic-banner,
   .shimmer-text {
     animation: none !important;
   }
