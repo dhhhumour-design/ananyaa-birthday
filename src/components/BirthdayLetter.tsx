@@ -62,7 +62,7 @@ export const BirthdayLetter: React.FC<BirthdayLetterProps> = ({ onBurstConfetti 
           A Little Letter For You
         </h2>
         <p className="text-sm text-rose-900/70">
-          Words straight from the heart, just for Ananya.
+          Words straight from the heart, just for Vaishuuuu.
         </p>
       </div>
 

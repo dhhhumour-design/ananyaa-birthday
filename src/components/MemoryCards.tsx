@@ -19,7 +19,7 @@ export const MemoryCards: React.FC = () => {
       quote: 'Some people make ordinary days feel a little brighter.',
       accent: 'from-amber-100/50 to-rose-100/30',
       photoUrl: MediaService.getPhoto('photo-2') || '/ananya_real_2.jpg',
-      photoAlt: 'Ananya smiling warmly',
+      photoAlt: 'Vaishuuuu smiling warmly',
     },
     {
       id: 'm2',
@@ -27,7 +27,7 @@ export const MemoryCards: React.FC = () => {
       quote: 'Some friendships become memories before we even realize it.',
       accent: 'from-rose-100/50 to-pink-100/30',
       photoUrl: MediaService.getPhoto('photo-3') || '/ananya_real_3.jpg',
-      photoAlt: 'Ananya happy candid moment',
+      photoAlt: 'Vaishuuuu happy candid moment',
     },
     {
       id: 'm3',
@@ -35,7 +35,7 @@ export const MemoryCards: React.FC = () => {
       quote: 'And some people are simply impossible not to smile about.',
       accent: 'from-pink-100/60 to-purple-100/30',
       photoUrl: MediaService.getPhoto('photo-4') || '/ananya_real_4.jpg',
-      photoAlt: 'Ananya golden hour smile',
+      photoAlt: 'Vaishuuuu golden hour smile',
     },
   ];
 
@@ -62,7 +62,7 @@ export const MemoryCards: React.FC = () => {
               animationDelay: `${idx * 0.2}s`,
             }}
           >
-            {/* Real circular photo of Ananya instead of cartoon emojis */}
+            {/* Real circular photo of Vaishuuuu instead of cartoon emojis */}
             <div className="absolute top-4 right-4 w-12 h-12 rounded-full p-0.5 liquid-glass shadow-md border border-white/90 overflow-hidden">
               <img
                 src={m.photoUrl}

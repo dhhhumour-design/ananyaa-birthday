@@ -29,7 +29,7 @@ const MEMORIES: MemoryOption[] = [
     path: '/ananya_real_1.jpg',
     defaultAura: 'Radiant Joy & Candlelight Glow ✨',
     defaultCompliment:
-      'The pure joy in Ananya’s smile when the birthday candles are lit illuminates every room. Her warmth is effortless, sincere, and deeply contagious.',
+      'The pure joy in Vaishuuuu’s smile when the birthday candles are lit illuminates every room. Her warmth is effortless, sincere, and deeply contagious.',
     defaultWish: 'May every candle you blow out return to you as a dream fulfilled! 💗',
   },
   {
@@ -38,7 +38,7 @@ const MEMORIES: MemoryOption[] = [
     path: '/ananya_real_2.jpg',
     defaultAura: 'Effortless Grace & Spontaneous Laughter 🌸',
     defaultCompliment:
-      'There is a lively, free-spirited lightness to Ananya that turns ordinary café moments into unforgettable poetry. Her laughter carries sunshine.',
+      'There is a lively, free-spirited lightness to Vaishuuuu that turns ordinary café moments into unforgettable poetry. Her laughter carries sunshine.',
     defaultWish: 'May you always dance through life with this exact same happiness! ✨',
   },
   {
@@ -47,7 +47,7 @@ const MEMORIES: MemoryOption[] = [
     path: '/ananya_real_3.jpg',
     defaultAura: 'Golden Heart & Cherished Warmth 💫',
     defaultCompliment:
-      'Surrounded by sweets, flowers, and celebration, Ananya shines brightest. She makes everyone around her feel valued and cherished without even trying.',
+      'Surrounded by sweets, flowers, and celebration, Vaishuuuu shines brightest. She makes everyone around her feel valued and cherished without even trying.',
     defaultWish: 'May this year bring you as much beauty as you bring into the world! 🫶🏻',
   },
   {
@@ -56,7 +56,7 @@ const MEMORIES: MemoryOption[] = [
     path: '/ananya_real_4.jpg',
     defaultAura: 'Vibrant Light & Pure Delight 🌟',
     defaultCompliment:
-      'Her authentic, sparkling grin carries genuine sweetness. Ananya has that rare gift of making happiness look so natural and inspiring.',
+      'Her authentic, sparkling grin carries genuine sweetness. Vaishuuuu has that rare gift of making happiness look so natural and inspiring.',
     defaultWish: 'Wishing you 365 days filled with endless laughter and sweet surprises! 💖',
   },
   {
@@ -65,7 +65,7 @@ const MEMORIES: MemoryOption[] = [
     path: '/ananya_real_5.jpg',
     defaultAura: 'Sunset Amber & Serene Grace ☀️',
     defaultCompliment:
-      'Bathed in warm golden sunlight, Ananya’s calm, radiant presence feels like a gentle breeze. She is a true blessing to everyone who knows her.',
+      'Bathed in warm golden sunlight, Vaishuuuu’s calm, radiant presence feels like a gentle breeze. She is a true blessing to everyone who knows her.',
     defaultWish: 'May your future be as bright and glowing as golden hour! ✨',
   },
   {
@@ -74,7 +74,7 @@ const MEMORIES: MemoryOption[] = [
     path: '/ananya_real_6.jpg',
     defaultAura: 'Dreamer’s Wish & Starry Heart 🌙',
     defaultCompliment:
-      'In the quiet second right before making a secret birthday wish, Ananya’s eyes hold a universe of kindness and hopeful wonder.',
+      'In the quiet second right before making a secret birthday wish, Vaishuuuu’s eyes hold a universe of kindness and hopeful wonder.',
     defaultWish: 'May whatever secret wish you made in this moment come true this year! 💗',
   },
 ];
@@ -147,7 +147,7 @@ export const AiMemoryCompliments: React.FC<AiMemoryComplimentsProps> = ({ onBurs
           Birthday Aura & Appreciation ✨
         </h2>
         <p className="text-xs sm:text-sm text-rose-900/70 max-w-md mx-auto mt-1">
-          Select any of Ananya’s photos to reveal a personalized poetic appreciation and birthday aura.
+          Select any of Vaishuuuu’s photos to reveal a personalized poetic appreciation and birthday aura.
         </p>
       </div>
 

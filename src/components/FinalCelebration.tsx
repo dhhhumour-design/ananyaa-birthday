@@ -30,7 +30,7 @@ export const FinalCelebration: React.FC<FinalCelebrationProps> = ({
         <div className="w-28 h-28 sm:w-32 sm:h-32 rounded-full p-1.5 liquid-glass shadow-xl border border-white/90 animate-soft-float mx-auto overflow-hidden">
           <img
             src={photoUrl}
-            alt="Ananya glowing smile"
+            alt="Vaishuuuu glowing smile"
             className="w-full h-full object-cover object-center rounded-full"
             referrerPolicy="no-referrer"
           />
@@ -46,7 +46,7 @@ export const FinalCelebration: React.FC<FinalCelebrationProps> = ({
       {/* Headings */}
       <h2 className="font-serif text-3xl sm:text-4xl font-bold text-rose-950 mb-3 tracking-tight">
         Happy Birthday, <br />
-        <span className="shimmer-text">Ananya</span>
+        <span className="shimmer-text">Vaishuuuu</span>
       </h2>
 
       <p className="font-serif text-base sm:text-lg font-semibold text-rose-900/90 mb-8 max-w-sm mx-auto">

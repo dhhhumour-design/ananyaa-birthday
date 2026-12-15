@@ -45,11 +45,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
         {/* Outer Glass Bezel */}
         <div className="liquid-glass relative p-2.5 sm:p-3 rounded-3xl shadow-2xl shadow-rose-950/15 border border-white/90 animate-soft-float">
-          {/* Portrait Container with Ananya's Real Photo */}
+          {/* Portrait Container with Vaishuuuu's Real Photo */}
           <div className="relative w-64 h-80 sm:w-72 sm:h-92 rounded-2xl overflow-hidden bg-gradient-to-br from-rose-100/90 via-pink-50 to-amber-50 shadow-inner flex items-center justify-center">
             <ProgressiveImage
               src={photoUrl || '/ananya_real_1.jpg'}
-              alt="Ananya celebrating her birthday"
+              alt="Vaishuuuu celebrating her birthday"
               priority={true}
               aspectRatio="aspect-[4/5]"
               className="w-full h-full"
@@ -70,7 +70,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             <div className="absolute bottom-3 left-3 right-3 py-1.5 px-3 rounded-xl bg-white/85 backdrop-blur-md border border-white/70 shadow-sm flex items-center justify-between z-10 pointer-events-none">
               <span className="text-[11px] font-semibold text-rose-950 flex items-center gap-1.5">
                 <Crown className="w-3.5 h-3.5 text-amber-500 fill-amber-400" />
-                <span>Birthday Girl • Ananya</span>
+                <span>Birthday Girl • Vaishuuuu</span>
               </span>
               <Heart className="w-3.5 h-3.5 text-rose-500 fill-rose-500" />
             </div>
@@ -81,7 +81,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       {/* Main Headline (Clean luxury typography) */}
       <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-rose-950 tracking-tight leading-tight mb-3">
         Happy Birthday, <br />
-        <span className="shimmer-text">Ananya!</span>
+        <span className="shimmer-text">Vaishuuuu!</span>
       </h1>
 
       {/* Emotional Subtitle */}
@@ -96,7 +96,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       {/* Scroll indicator prompt */}
       <div className="mt-7 flex flex-col items-center gap-1 opacity-70 animate-bounce">
         <span className="text-[11px] font-semibold tracking-widest uppercase text-rose-800">
-          Scroll for memories & video
+          Scroll for memories & surprises
         </span>
         <span className="text-rose-500 text-sm">↓</span>
       </div>

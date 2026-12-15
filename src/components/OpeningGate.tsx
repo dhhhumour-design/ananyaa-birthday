@@ -47,12 +47,12 @@ export const OpeningGate: React.FC<OpeningGateProps> = ({ onUnlock, onBurstConfe
         {/* Soft Specular Light Flare */}
         <div className="absolute -top-12 left-1/2 -translate-x-1/2 w-28 h-28 bg-rose-300/30 rounded-full blur-2xl pointer-events-none" />
 
-        {/* Real Portrait of Ananya with Soft Glass Frame */}
+        {/* Real Portrait of Vaishuuuu with Soft Glass Frame */}
         <div className="relative mx-auto mb-6 w-24 h-24 rounded-full p-1.5 liquid-glass shadow-xl border border-white/95">
           <div className="w-full h-full rounded-full overflow-hidden bg-rose-100 shadow-inner">
             <ProgressiveImage
               src={photoUrl}
-              alt="Ananya"
+              alt="Vaishuuuu"
               priority={true}
               aspectRatio="aspect-square"
               className="w-full h-full rounded-full"
@@ -67,7 +67,7 @@ export const OpeningGate: React.FC<OpeningGateProps> = ({ onUnlock, onBurstConfe
 
         {/* Primary Prompt Lines */}
         <h1 className="font-serif text-3xl sm:text-4xl font-semibold tracking-tight text-rose-950 mb-3">
-          Hey Ananya...
+          Hey Vaishuuuu...
         </h1>
 
         <p className="text-sm sm:text-base text-rose-900/80 font-normal leading-relaxed mb-8 flex items-center justify-center gap-1.5">

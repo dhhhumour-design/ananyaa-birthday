@@ -55,7 +55,7 @@ export const InteractiveCake: React.FC<InteractiveCakeProps> = ({ onBurstConfett
           </span>
         </div>
         <h2 className="font-serif text-2xl sm:text-3xl font-bold text-rose-950">
-          Make a Wish, Ananya ✨
+          Make a Wish, Vaishuuuu ✨
         </h2>
         <p className="text-xs sm:text-sm text-rose-900/70 mt-1">
           {candlesLit
@@ -118,7 +118,7 @@ export const InteractiveCake: React.FC<InteractiveCakeProps> = ({ onBurstConfett
               ))}
             </div>
             <span className="text-xs font-serif italic text-rose-800/80 font-bold tracking-wider mt-2">
-              Ananya
+              Vaishuuuu
             </span>
           </div>
 
@@ -136,12 +136,12 @@ export const InteractiveCake: React.FC<InteractiveCakeProps> = ({ onBurstConfett
           <div className="w-56 h-4 rounded-full bg-gradient-to-r from-amber-200 via-amber-100 to-amber-200 shadow-lg border border-amber-300/60 -mt-1" />
         </div>
 
-        {/* Real Cake Memory Mini Badge with Ananya's Real Photo */}
+        {/* Real Cake Memory Mini Badge with Vaishuuuu's Real Photo */}
         <div className="mt-5 inline-flex items-center gap-2.5 px-3.5 py-2 rounded-2xl bg-white/85 backdrop-blur-md border border-white/90 shadow-sm text-left">
           <div className="w-11 h-11 rounded-xl overflow-hidden bg-rose-100 shrink-0 border border-white shadow-xs">
             <img
               src={cakePhotoUrl}
-              alt="Ananya celebrating with cake"
+              alt="Vaishuuuu celebrating with cake"
               className="w-full h-full object-cover object-center"
               referrerPolicy="no-referrer"
             />

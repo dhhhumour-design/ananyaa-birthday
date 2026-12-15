@@ -5,7 +5,6 @@ import { MusicController } from './components/MusicController';
 import { OpeningGate } from './components/OpeningGate';
 import { HeroSection } from './components/HeroSection';
 import { PhotoGallery } from './components/PhotoGallery';
-import { BirthdayVideoReel } from './components/BirthdayVideoReel';
 import { MemoryCards } from './components/MemoryCards';
 import { BirthdayLetter } from './components/BirthdayLetter';
 import { InteractiveCake } from './components/InteractiveCake';
@@ -75,13 +74,7 @@ export default function App() {
           {/* Hairline Divider */}
           <div className="w-16 h-0.5 mx-auto bg-gradient-to-r from-transparent via-rose-300 to-transparent my-4" />
 
-          {/* Section 3: Birthday Video Cinema Reel */}
-          <BirthdayVideoReel onBurstConfetti={handleBurstConfetti} />
-
-          {/* Hairline Divider */}
-          <div className="w-16 h-0.5 mx-auto bg-gradient-to-r from-transparent via-rose-300 to-transparent my-4" />
-
-          {/* Section 4: Emotional Memory Messages */}
+          {/* Section 3: Emotional Memory Messages */}
           <MemoryCards />
 
           {/* Hairline Divider */}

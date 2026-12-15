@@ -1,6 +1,6 @@
 /**
  * Media Store & Local Storage Persistence
- * Manages Ananya's Real Photos and Birthday Video with instant persistence,
+ * Manages Vaishuuuu's Real Photos with instant persistence,
  * server upload API synchronization, and real photography integration.
  */
 
@@ -17,7 +17,7 @@ export interface MediaItem {
   placeholderBg: string;
 }
 
-// Ananya's Real Photos extracted from her birthday video & synced with API
+// Vaishuuuu's Real Photos synced with API
 export const INITIAL_MEDIA: MediaItem[] = [
   {
     id: 'photo-1',
@@ -93,9 +93,7 @@ export const INITIAL_MEDIA: MediaItem[] = [
   },
 ];
 
-const STORAGE_KEY = 'ananya_birthday_media_v4';
-const VIDEO_STORAGE_KEY = 'ananya_birthday_video_v4';
-const DEFAULT_VIDEO_URL = '/ananya_video.mp4';
+const STORAGE_KEY = 'vaishuuuu_birthday_media_v5';
 
 export class MediaService {
   private static listeners: Array<() => void> = [];
@@ -104,29 +102,6 @@ export class MediaService {
   public static init() {
     if (this.isInitialized) return;
     this.isInitialized = true;
-    this.syncFromApi();
-  }
-
-  public static async syncFromApi() {
-    try {
-      const res = await fetch('/api/media/list');
-      if (!res.ok) return;
-      const data = await res.json();
-      if (data.success && Array.isArray(data.media)) {
-        let changed = false;
-        // Check for video
-        const video = data.media.find((m: { type: string; url: string }) => m.type === 'video');
-        if (video && !localStorage.getItem(VIDEO_STORAGE_KEY)) {
-          localStorage.setItem(VIDEO_STORAGE_KEY, video.url);
-          changed = true;
-        }
-        if (changed) {
-          this.notify();
-        }
-      }
-    } catch (e) {
-      console.warn('Media API sync failed:', e);
-    }
   }
 
   public static subscribe(listener: () => void) {
@@ -182,24 +157,6 @@ export class MediaService {
     }
   }
 
-  public static getVideoUrl(): string {
-    try {
-      const custom = localStorage.getItem(VIDEO_STORAGE_KEY);
-      return custom || DEFAULT_VIDEO_URL;
-    } catch {
-      return DEFAULT_VIDEO_URL;
-    }
-  }
-
-  public static setVideoUrl(url: string) {
-    try {
-      localStorage.setItem(VIDEO_STORAGE_KEY, url);
-      this.notify();
-    } catch (e) {
-      console.warn('Failed to save video:', e);
-    }
-  }
-
   public static async uploadToServer(file: File): Promise<string> {
     return new Promise((resolve, reject) => {
       const reader = new FileReader();
@@ -239,9 +196,6 @@ export class MediaService {
       const name = file.name.toUpperCase();
 
       if (file.type.startsWith('video/') || name.endsWith('.MP4') || name.endsWith('.MOV') || name.endsWith('.WEBM')) {
-        const url = await this.uploadToServer(file);
-        this.setVideoUrl(url);
-        count++;
         continue;
       }
 
