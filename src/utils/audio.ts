@@ -230,6 +230,70 @@ class BirthdayAudioEngine {
       this.playSparkle();
     }, 120);
   }
+
+  /**
+   * Sound FX: Crisp, cute balloon pop
+   */
+  public playBalloonPop() {
+    this.initContext();
+    if (!this.ctx || !this.masterGain) return;
+    const now = this.ctx.currentTime;
+
+    // Short percussive pitch drop
+    const osc = this.ctx.createOscillator();
+    const oscGain = this.ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(520, now);
+    osc.frequency.exponentialRampToValueAtTime(90, now + 0.09);
+
+    oscGain.gain.setValueAtTime(0.32, now);
+    oscGain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+
+    osc.connect(oscGain);
+    oscGain.connect(this.masterGain);
+    osc.start(now);
+    osc.stop(now + 0.11);
+
+    // Quick airy snap burst
+    const bufferSize = Math.floor(this.ctx.sampleRate * 0.06);
+    const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < bufferSize; i++) {
+      data[i] = (Math.random() * 2 - 1) * (1 - i / bufferSize);
+    }
+    const noise = this.ctx.createBufferSource();
+    noise.buffer = buffer;
+
+    const filter = this.ctx.createBiquadFilter();
+    filter.type = 'highpass';
+    filter.frequency.setValueAtTime(900, now);
+
+    const noiseGain = this.ctx.createGain();
+    noiseGain.gain.setValueAtTime(0.24, now);
+    noiseGain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+
+    noise.connect(filter);
+    filter.connect(noiseGain);
+    noiseGain.connect(this.masterGain);
+    noise.start(now);
+    noise.stop(now + 0.065);
+
+    // Tiny cheerful bell note right after pop
+    setTimeout(() => {
+      this.playNote(1046.5 + Math.random() * 260, 0.35, 0.11);
+    }, 40);
+  }
+
+  /**
+   * Sound FX: Warm cute note chime for wish jar & hugs
+   */
+  public playCuteChime() {
+    this.initContext();
+    if (!this.ctx) return;
+    this.playNote(659.25, 0.5, 0.15);
+    setTimeout(() => this.playNote(880, 0.65, 0.15), 90);
+    setTimeout(() => this.playNote(1174.66, 0.8, 0.13), 180);
+  }
 }
 
 export const sound = new BirthdayAudioEngine();

@@ -1,11 +1,14 @@
 import React, { useState, useRef } from 'react';
+import { PartyPopper } from 'lucide-react';
 import { ConfettiCanvas, ConfettiHandle } from './components/ConfettiCanvas';
+import { FloatingBalloons, FloatingBalloonsHandle } from './components/FloatingBalloons';
 import { AmbientBackground } from './components/AmbientBackground';
 import { MusicController } from './components/MusicController';
 import { OpeningGate } from './components/OpeningGate';
 import { HeroSection } from './components/HeroSection';
 import { PhotoGallery } from './components/PhotoGallery';
 import { MemoryCards } from './components/MemoryCards';
+import { CuteBirthdayExtras } from './components/CuteBirthdayExtras';
 import { BirthdayLetter } from './components/BirthdayLetter';
 import { InteractiveCake } from './components/InteractiveCake';
 import { SurpriseGift } from './components/SurpriseGift';
@@ -17,9 +20,14 @@ export default function App() {
   const [isUnlocked, setIsUnlocked] = useState(false);
   const [isPlayingMusic, setIsPlayingMusic] = useState(false);
   const confettiRef = useRef<ConfettiHandle | null>(null);
+  const balloonsRef = useRef<FloatingBalloonsHandle | null>(null);
 
   const handleBurstConfetti = (x?: number, y?: number) => {
     confettiRef.current?.burst(x, y);
+  };
+
+  const handleLaunchBalloons = () => {
+    balloonsRef.current?.launchShower();
   };
 
   const handleUnlock = () => {
@@ -44,20 +52,46 @@ export default function App() {
       {/* Interactive Confetti & Particles Canvas */}
       <ConfettiCanvas ref={confettiRef} />
 
+      {/* Interactive Floating Poppable Birthday Balloons */}
+      <FloatingBalloons ref={balloonsRef} onBurstConfetti={handleBurstConfetti} />
+
+      {/* Floating Quick Balloon Shower Trigger (Top-Left, matches MusicController) */}
+      <div className="fixed top-4 left-4 z-40">
+        <button
+          type="button"
+          onClick={(e) => {
+            sound.playSparkle();
+            const rect = e.currentTarget.getBoundingClientRect();
+            handleBurstConfetti(rect.left + rect.width / 2, rect.top + rect.height / 2);
+            handleLaunchBalloons();
+          }}
+          aria-label="Release birthday balloons"
+          className="liquid-pill min-h-[44px] flex items-center gap-2 px-3.5 py-2 rounded-full cursor-pointer transition-transform duration-200 hover:scale-105 active:scale-95 shadow-md shadow-rose-900/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-400"
+        >
+          <span className="flex items-center justify-center w-6 h-6 rounded-full bg-rose-50 text-rose-500">
+            <PartyPopper className="w-3.5 h-3.5" />
+          </span>
+          <span className="text-xs font-medium tracking-tight text-rose-950/80 whitespace-nowrap">
+            Balloons
+          </span>
+        </button>
+      </div>
+
       {/* Floating Ambient Music Controller */}
       <MusicController isPlaying={isPlayingMusic} onToggle={handleToggleMusic} />
 
-      {/* Opening Gate (First Step) */}
+      {/* Opening Gate (First Prompt Step) */}
       {!isUnlocked && (
         <OpeningGate
           onUnlock={handleUnlock}
           onBurstConfetti={handleBurstConfetti}
+          onLaunchBalloons={handleLaunchBalloons}
         />
       )}
 
       {/* Main Handcrafted Birthday Experience */}
       {isUnlocked && (
-        <main className="w-full pb-16 animate-fade-in transition-opacity duration-1000">
+        <main className="relative z-10 w-full pb-16 animate-fade-in transition-opacity duration-1000">
           {/* Section 1: Hero Celebration */}
           <HeroSection
             onBurstConfetti={handleBurstConfetti}
@@ -76,6 +110,15 @@ export default function App() {
 
           {/* Section 3: Emotional Memory Messages */}
           <MemoryCards />
+
+          {/* Hairline Divider */}
+          <div className="w-16 h-0.5 mx-auto bg-gradient-to-r from-transparent via-rose-300 to-transparent my-4" />
+
+          {/* Section 4: Cute Wish Jar, Balloon Launcher & Birthday Hugs */}
+          <CuteBirthdayExtras
+            onBurstConfetti={handleBurstConfetti}
+            onLaunchBalloons={handleLaunchBalloons}
+          />
 
           {/* Hairline Divider */}
           <div className="w-16 h-0.5 mx-auto bg-gradient-to-r from-transparent via-rose-300 to-transparent my-4" />

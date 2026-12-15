@@ -125,6 +125,47 @@
   }
 }
 
+@keyframes balloonRise {
+  0% {
+    transform: translate3d(0, 112vh, 0);
+    opacity: 0;
+  }
+  8% {
+    opacity: 0.92;
+  }
+  90% {
+    opacity: 0.88;
+  }
+  100% {
+    transform: translate3d(0, -24vh, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes balloonSway {
+  0%, 100% {
+    transform: translateX(0px) rotate(-3deg);
+  }
+  50% {
+    transform: translateX(18px) rotate(3.5deg);
+  }
+}
+
+@keyframes popToastFloat {
+  0% {
+    transform: translate(-50%, 0) scale(0.75);
+    opacity: 0;
+  }
+  20% {
+    transform: translate(-50%, -14px) scale(1.04);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -56px) scale(0.98);
+    opacity: 0;
+  }
+}
+
 .animate-soft-float {
   animation: softFloat 6s ease-in-out infinite;
 }
@@ -140,6 +181,28 @@
 .animate-candle-flame {
   animation: candleFlicker 1.8s ease-in-out infinite alternate;
   transform-origin: bottom center;
+}
+
+.animate-balloon-rise {
+  animation: balloonRise var(--rise-duration, 16s) linear infinite;
+  animation-delay: var(--rise-delay, 0s);
+  will-change: transform, opacity;
+}
+
+.animate-balloon-rise-once {
+  animation: balloonRise var(--rise-duration, 11s) linear forwards;
+  animation-delay: var(--rise-delay, 0s);
+  will-change: transform, opacity;
+}
+
+.animate-balloon-sway {
+  animation: balloonSway var(--sway-duration, 4.5s) ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-pop-toast {
+  animation: popToastFloat 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
 }
 
 .shimmer-text {
@@ -164,6 +227,10 @@
   .animate-float-slow,
   .animate-pulse-glow,
   .animate-candle-flame,
+  .animate-balloon-rise,
+  .animate-balloon-rise-once,
+  .animate-balloon-sway,
+  .animate-pop-toast,
   .shimmer-text {
     animation: none !important;
   }
