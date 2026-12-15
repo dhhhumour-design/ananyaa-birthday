@@ -2,17 +2,27 @@ import React, { useState, useEffect } from 'react';
 import { Mail, Heart, Sparkles, Feather } from 'lucide-react';
 import { sound } from '../utils/audio';
 
-const FULL_LETTER_TEXT = `Happy Birthday, Vaishuuuu! 🎂👑💗
+const FULL_LETTER_TEXT = `💌 for uuuu, Happiest Birthday to the most beautiful girl in my world! ❤️🫶🏻
 
-Today is 16 December — the day the cutest little princess (with the tiny tiara and those iconic oversized glasses!) came into this world and made it a whole lot brighter.
+I don’t know how to express my feelings in words, but I want you to know that you are very special to me.
 
-I hope this new year of your life brings you endless laughter, soft peaceful mornings, big dreams coming true, and people who always remind you how truly special you are.
+Your smile makes my day better, your happiness means everything to me, and every little moment with you becomes a beautiful memory.
 
-Never lose that innocent charm, that warm heart, and the smile that makes ordinary days feel effortless and happy.
+I may not be perfect, and sometimes I may not express my love properly, but one thing will never change — you are really precious to me.
 
-Keep shining just the way you always do.
+I wish I could give you all the happiness in this world. I want to see you smiling, achieving your dreams and shining brighter every day.
 
-Wishing you the sweetest, happiest birthday ever, Vaishuuuu! 🥳✨🫶🏻`;
+Thank you for coming into my life and making it more beautiful.
+
+And remember one thing…
+
+It’s not just your birthday that I want to celebrate. I want to celebrate every little happiness with you. 🧿
+
+Happy Birthday, Meri Jaan🎂
+
+I LOVE YOU SO MUCH, VAISHHU❤️
+
+Yad rkhna mera v Bdy haiiii`;
 
 interface BirthdayLetterProps {
   onBurstConfetti: (x?: number, y?: number) => void;
