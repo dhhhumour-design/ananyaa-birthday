@@ -1,7 +1,7 @@
 import React from 'react';
 import { RotateCcw, Heart, Sparkles, Crown } from 'lucide-react';
 import { sound } from '../utils/audio';
-import { MediaService } from '../utils/mediaStore';
+import { MediaService, VAISHUUUU_PHOTO_2 } from '../utils/mediaStore';
 
 interface FinalCelebrationProps {
   onReplay: () => void;
@@ -12,7 +12,7 @@ interface FinalCelebrationProps {
 export const FinalCelebration: React.FC<FinalCelebrationProps> = ({
   onReplay,
   onBurstConfetti,
-  photoUrl = MediaService.getPhoto('photo-1') || '/ananya_real_1.jpg',
+  photoUrl = MediaService.getPhoto('photo-2') || VAISHUUUU_PHOTO_2,
 }) => {
   const handleReplayClick = () => {
     sound.playSparkle();
@@ -31,7 +31,7 @@ export const FinalCelebration: React.FC<FinalCelebrationProps> = ({
           <img
             src={photoUrl}
             alt="Vaishuuuu glowing smile"
-            className="w-full h-full object-cover object-center rounded-full"
+            className="w-full h-full object-cover object-[50%_25%] rounded-full"
             referrerPolicy="no-referrer"
           />
         </div>
@@ -50,7 +50,7 @@ export const FinalCelebration: React.FC<FinalCelebrationProps> = ({
       </h2>
 
       <p className="font-serif text-base sm:text-lg font-semibold text-rose-900/90 mb-8 max-w-sm mx-auto">
-        15 October — Your Day, Your Moment, Your Magic ✨
+        16 December — Your Day, Your Moment, Your Magic ✨
       </p>
 
       {/* Replay Button */}

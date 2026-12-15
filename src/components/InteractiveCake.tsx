@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Sparkles, Heart, Wind, Flame } from 'lucide-react';
 import { sound } from '../utils/audio';
-import { MediaService } from '../utils/mediaStore';
+import { MediaService, VAISHUUUU_PHOTO_2 } from '../utils/mediaStore';
 
 interface InteractiveCakeProps {
   onBurstConfetti: (x?: number, y?: number) => void;
@@ -11,7 +11,7 @@ export const InteractiveCake: React.FC<InteractiveCakeProps> = ({ onBurstConfett
   const [candlesLit, setCandlesLit] = useState(true);
   const [wishMade, setWishMade] = useState(false);
   const [isDimmed, setIsDimmed] = useState(false);
-  const cakePhotoUrl = MediaService.getPhoto('photo-1') || '/ananya_real_1.jpg';
+  const cakePhotoUrl = MediaService.getPhoto('photo-2') || VAISHUUUU_PHOTO_2;
 
   const handleBlowCandles = (e: React.MouseEvent) => {
     if (!candlesLit) {
@@ -142,13 +142,13 @@ export const InteractiveCake: React.FC<InteractiveCakeProps> = ({ onBurstConfett
             <img
               src={cakePhotoUrl}
               alt="Vaishuuuu celebrating with cake"
-              className="w-full h-full object-cover object-center"
+              className="w-full h-full object-cover object-[50%_25%]"
               referrerPolicy="no-referrer"
             />
           </div>
           <div>
             <p className="text-[12px] font-bold text-rose-950 flex items-center gap-1">
-              <span>15 October Cake Cutting</span>
+              <span>16 December Cake Cutting</span>
               <Heart className="w-3 h-3 text-rose-500 fill-rose-500 inline" />
             </p>
             <p className="text-[10px] text-rose-800/75">Cherishing every sweet second ✨</p>

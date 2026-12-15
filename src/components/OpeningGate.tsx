@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Sparkles, Heart } from 'lucide-react';
 import { sound } from '../utils/audio';
-import { MediaService } from '../utils/mediaStore';
+import { MediaService, VAISHUUUU_PHOTO_1 } from '../utils/mediaStore';
 import { ProgressiveImage } from './ProgressiveImage';
 
 interface OpeningGateProps {
@@ -12,7 +12,7 @@ interface OpeningGateProps {
 export const OpeningGate: React.FC<OpeningGateProps> = ({ onUnlock, onBurstConfetti }) => {
   const [isPressing, setIsPressing] = useState(false);
   const [isTransitioning, setIsTransitioning] = useState(false);
-  const photoUrl = MediaService.getPhoto('photo-1') || '/ananya_real_1.jpg';
+  const photoUrl = MediaService.getPhoto('photo-1') || VAISHUUUU_PHOTO_1;
 
   const handleOpen = (e: React.MouseEvent<HTMLButtonElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
@@ -56,7 +56,7 @@ export const OpeningGate: React.FC<OpeningGateProps> = ({ onUnlock, onBurstConfe
               priority={true}
               aspectRatio="aspect-square"
               className="w-full h-full rounded-full"
-              imgClassName="w-full h-full object-cover object-center rounded-full"
+              imgClassName="w-full h-full object-cover object-[52%_22%] rounded-full"
             />
           </div>
           {/* Subtle Glowing Heart Accent */}

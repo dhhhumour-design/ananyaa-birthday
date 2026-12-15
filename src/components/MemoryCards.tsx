@@ -1,6 +1,6 @@
 import React from 'react';
 import { Sparkles, Heart, Sun, Stars } from 'lucide-react';
-import { MediaService } from '../utils/mediaStore';
+import { MediaService, VAISHUUUU_PHOTO_1, VAISHUUUU_PHOTO_2 } from '../utils/mediaStore';
 
 interface MemoryCardData {
   id: string;
@@ -16,26 +16,26 @@ export const MemoryCards: React.FC = () => {
     {
       id: 'm1',
       icon: <Sun className="w-5 h-5 text-amber-500" />,
-      quote: 'Some people make ordinary days feel a little brighter.',
+      quote: 'From that cute little princess in a tiara to the amazing person you are today, you still brighten every day.',
       accent: 'from-amber-100/50 to-rose-100/30',
-      photoUrl: MediaService.getPhoto('photo-2') || '/ananya_real_2.jpg',
-      photoAlt: 'Vaishuuuu smiling warmly',
+      photoUrl: MediaService.getPhoto('photo-1') || VAISHUUUU_PHOTO_1,
+      photoAlt: 'Little princess Vaishuuuu wearing a tiara',
     },
     {
       id: 'm2',
       icon: <Stars className="w-5 h-5 text-rose-500" />,
-      quote: 'Some friendships become memories before we even realize it.',
+      quote: 'Some friendships become our favorite memories before we even realize it.',
       accent: 'from-rose-100/50 to-pink-100/30',
-      photoUrl: MediaService.getPhoto('photo-3') || '/ananya_real_3.jpg',
-      photoAlt: 'Vaishuuuu happy candid moment',
+      photoUrl: MediaService.getPhoto('photo-2') || VAISHUUUU_PHOTO_2,
+      photoAlt: 'Adorable little Vaishuuuu wearing glasses',
     },
     {
       id: 'm3',
       icon: <Heart className="w-5 h-5 text-rose-600 fill-rose-400" />,
-      quote: 'And some people are simply impossible not to smile about.',
+      quote: 'And some people are simply impossible not to smile about — especially on 16 December.',
       accent: 'from-pink-100/60 to-purple-100/30',
-      photoUrl: MediaService.getPhoto('photo-4') || '/ananya_real_4.jpg',
-      photoAlt: 'Vaishuuuu golden hour smile',
+      photoUrl: MediaService.getPhoto('photo-1') || VAISHUUUU_PHOTO_1,
+      photoAlt: 'Vaishuuuu birthday princess memory',
     },
   ];
 
@@ -67,7 +67,7 @@ export const MemoryCards: React.FC = () => {
               <img
                 src={m.photoUrl}
                 alt={m.photoAlt}
-                className="w-full h-full object-cover object-center rounded-full"
+                className="w-full h-full object-cover object-[52%_22%] rounded-full"
                 referrerPolicy="no-referrer"
               />
             </div>

@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Sparkles, Heart, Crown } from 'lucide-react';
 import { sound } from '../utils/audio';
-import { MediaService } from '../utils/mediaStore';
+import { MediaService, VAISHUUUU_PHOTO_1 } from '../utils/mediaStore';
 import { ProgressiveImage } from './ProgressiveImage';
 
 interface HeroSectionProps {
@@ -34,7 +34,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       <div className="mb-4 inline-flex items-center gap-2 px-4 py-1.5 rounded-full liquid-pill shadow-sm">
         <Sparkles className="w-3.5 h-3.5 text-amber-500 fill-amber-300" />
         <span className="text-xs font-semibold tracking-wide text-rose-900 uppercase">
-          15 October • Birthday Celebration
+          16 December • Birthday Celebration
         </span>
       </div>
 
@@ -46,14 +46,14 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         {/* Outer Glass Bezel */}
         <div className="liquid-glass relative p-2.5 sm:p-3 rounded-3xl shadow-2xl shadow-rose-950/15 border border-white/90 animate-soft-float">
           {/* Portrait Container with Vaishuuuu's Real Photo */}
-          <div className="relative w-64 h-80 sm:w-72 sm:h-92 rounded-2xl overflow-hidden bg-gradient-to-br from-rose-100/90 via-pink-50 to-amber-50 shadow-inner flex items-center justify-center">
+          <div className="relative w-72 h-72 sm:w-80 sm:h-80 rounded-2xl overflow-hidden bg-gradient-to-br from-rose-100/90 via-pink-50 to-amber-50 shadow-inner flex items-center justify-center">
             <ProgressiveImage
-              src={photoUrl || '/ananya_real_1.jpg'}
+              src={photoUrl || VAISHUUUU_PHOTO_1}
               alt="Vaishuuuu celebrating her birthday"
               priority={true}
-              aspectRatio="aspect-[4/5]"
+              aspectRatio="aspect-square"
               className="w-full h-full"
-              imgClassName="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+              imgClassName="w-full h-full object-cover object-[52%_22%] transition-transform duration-700 group-hover:scale-105"
             />
 
             {/* Specular Glare across image */}

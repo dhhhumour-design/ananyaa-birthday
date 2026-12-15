@@ -25,57 +25,21 @@ interface MemoryOption {
 const MEMORIES: MemoryOption[] = [
   {
     id: '1',
-    name: 'Birthday Cake Smile',
-    path: '/ananya_real_1.jpg',
-    defaultAura: 'Radiant Joy & Candlelight Glow ✨',
+    name: 'Little Princess Crown 👑',
+    path: '/assets/aistudio/IMG-20261215-WA0022_aa197c27.jpg',
+    defaultAura: 'Royal Charm & Pure Innocence 👑',
     defaultCompliment:
-      'The pure joy in Vaishuuuu’s smile when the birthday candles are lit illuminates every room. Her warmth is effortless, sincere, and deeply contagious.',
-    defaultWish: 'May every candle you blow out return to you as a dream fulfilled! 💗',
+      'Even back then in her sparkly little tiara, Vaishuuuu carried a quiet magic and sweetness that still lights up every room she walks into.',
+    defaultWish: 'May you always wear your crown with joy, confidence, and endless love! 💗',
   },
   {
     id: '2',
-    name: 'Café Twirl & Laugh',
-    path: '/ananya_real_2.jpg',
-    defaultAura: 'Effortless Grace & Spontaneous Laughter 🌸',
+    name: 'Cutest Glasses Moment 🎀',
+    path: '/assets/aistudio/IMG-20261215-WA0021_1cd90c22.jpg',
+    defaultAura: 'Sweetest Spark & Heart-Melting Cutie ✨',
     defaultCompliment:
-      'There is a lively, free-spirited lightness to Vaishuuuu that turns ordinary café moments into unforgettable poetry. Her laughter carries sunshine.',
-    defaultWish: 'May you always dance through life with this exact same happiness! ✨',
-  },
-  {
-    id: '3',
-    name: 'Celebration Moments',
-    path: '/ananya_real_3.jpg',
-    defaultAura: 'Golden Heart & Cherished Warmth 💫',
-    defaultCompliment:
-      'Surrounded by sweets, flowers, and celebration, Vaishuuuu shines brightest. She makes everyone around her feel valued and cherished without even trying.',
-    defaultWish: 'May this year bring you as much beauty as you bring into the world! 🫶🏻',
-  },
-  {
-    id: '4',
-    name: 'Joyful Birthday Smile',
-    path: '/ananya_real_4.jpg',
-    defaultAura: 'Vibrant Light & Pure Delight 🌟',
-    defaultCompliment:
-      'Her authentic, sparkling grin carries genuine sweetness. Vaishuuuu has that rare gift of making happiness look so natural and inspiring.',
-    defaultWish: 'Wishing you 365 days filled with endless laughter and sweet surprises! 💖',
-  },
-  {
-    id: '5',
-    name: 'Golden Hour Radiance',
-    path: '/ananya_real_5.jpg',
-    defaultAura: 'Sunset Amber & Serene Grace ☀️',
-    defaultCompliment:
-      'Bathed in warm golden sunlight, Vaishuuuu’s calm, radiant presence feels like a gentle breeze. She is a true blessing to everyone who knows her.',
-    defaultWish: 'May your future be as bright and glowing as golden hour! ✨',
-  },
-  {
-    id: '6',
-    name: 'Candlelight Wish',
-    path: '/ananya_real_6.jpg',
-    defaultAura: 'Dreamer’s Wish & Starry Heart 🌙',
-    defaultCompliment:
-      'In the quiet second right before making a secret birthday wish, Vaishuuuu’s eyes hold a universe of kindness and hopeful wonder.',
-    defaultWish: 'May whatever secret wish you made in this moment come true this year! 💗',
+      'With those oversized glasses and her adorable pink striped dress, little Vaishuuuu is impossible not to smile at — pure warmth, charm, and unforgettable cuteness.',
+    defaultWish: 'Wishing you 365 days of giggles, sweet surprises, and brightest memories! 🫶🏻',
   },
 ];
 
@@ -153,13 +117,13 @@ export const AiMemoryCompliments: React.FC<AiMemoryComplimentsProps> = ({ onBurs
 
       {/* Main Glass Card */}
       <div className="liquid-glass rounded-3xl p-6 sm:p-7 shadow-xl shadow-rose-950/10 border border-white/90">
-        {/* Photo Selection Horizontal Scroll */}
-        <div className="flex gap-2 overflow-x-auto pb-2 mb-4 scrollbar-none">
+        {/* Photo Selection Pills */}
+        <div className="flex justify-center gap-2 overflow-x-auto pb-2 mb-4 scrollbar-none">
           {MEMORIES.map((m) => (
             <button
               key={m.id}
               onClick={() => handleSelect(m)}
-              className={`px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all duration-300 cursor-pointer ${
+              className={`px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all duration-300 cursor-pointer ${
                 selectedMemory.id === m.id
                   ? 'bg-gradient-to-r from-rose-500 to-rose-600 text-white shadow-md'
                   : 'bg-white/80 text-rose-900 hover:bg-white'
@@ -177,7 +141,7 @@ export const AiMemoryCompliments: React.FC<AiMemoryComplimentsProps> = ({ onBurs
             alt={selectedMemory.name}
             aspectRatio="aspect-[4/3]"
             className="w-full h-full"
-            imgClassName="w-full h-full object-cover object-center transition-all duration-500"
+            imgClassName="w-full h-full object-cover object-[52%_24%] transition-all duration-500"
           />
 
           {/* Photo Tag Badge */}

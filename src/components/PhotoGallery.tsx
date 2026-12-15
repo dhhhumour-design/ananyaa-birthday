@@ -123,12 +123,12 @@ export const PhotoGallery: React.FC<PhotoGalleryProps> = ({
               {/* Polaroid Progressive Image Frame with Android zero-lag memory cleanup */}
               <div className="relative aspect-[4/5] rounded-2xl overflow-hidden bg-rose-100/70 mb-3 shadow-inner">
                 <ProgressiveImage
-                  src={item.url || `/ananya_real_${index + 1}.jpg`}
+                  src={item.url}
                   alt={item.title}
                   aspectRatio="aspect-[4/5]"
                   placeholderBg={item.placeholderBg}
                   className="w-full h-full"
-                  imgClassName="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                  imgClassName="w-full h-full object-cover object-[52%_24%] transition-transform duration-700 group-hover:scale-105"
                   memorySafe={true}
                 />
 
@@ -204,14 +204,14 @@ export const PhotoGallery: React.FC<PhotoGalleryProps> = ({
             </button>
 
             {/* Active Photo Container with ProgressiveImage */}
-            <div className="relative aspect-[3/4] rounded-2xl overflow-hidden bg-rose-100 mb-4 shadow-inner">
+            <div className="relative aspect-[4/4] rounded-2xl overflow-hidden bg-rose-100 mb-4 shadow-inner">
               <ProgressiveImage
-                src={photos[selectedIndex].url || `/ananya_real_${selectedIndex + 1}.jpg`}
+                src={photos[selectedIndex].url}
                 alt={photos[selectedIndex].title}
-                aspectRatio="aspect-[3/4]"
+                aspectRatio="aspect-square"
                 priority={true}
                 className="w-full h-full"
-                imgClassName="w-full h-full object-cover object-center"
+                imgClassName="w-full h-full object-cover object-[52%_24%]"
               />
 
               {/* Navigation Arrows */}

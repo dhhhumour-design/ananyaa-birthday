@@ -66,7 +66,7 @@ export default function App() {
           {/* Hairline Divider */}
           <div className="w-16 h-0.5 mx-auto bg-gradient-to-r from-transparent via-rose-300 to-transparent my-4" />
 
-          {/* Section 2: Photo Memory Gallery (All 6 Photos) */}
+          {/* Section 2: Photo Memory Gallery (Vaishuuuu's Photos) */}
           <PhotoGallery
             onBurstConfetti={handleBurstConfetti}
           />

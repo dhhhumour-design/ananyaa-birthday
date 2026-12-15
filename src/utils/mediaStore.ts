@@ -17,83 +17,38 @@ export interface MediaItem {
   placeholderBg: string;
 }
 
-// Vaishuuuu's Real Photos synced with API
+export const VAISHUUUU_PHOTO_1 = '/assets/aistudio/IMG-20261215-WA0022_aa197c27.jpg';
+export const VAISHUUUU_PHOTO_2 = '/assets/aistudio/IMG-20261215-WA0021_1cd90c22.jpg';
+
+// Vaishuuuu's Real Childhood Photos
 export const INITIAL_MEDIA: MediaItem[] = [
   {
     id: 'photo-1',
     type: 'image',
-    title: 'The Birthday Glow',
-    caption: 'That radiant smile with candles burning bright and wishes in the air.',
-    date: '15 October',
-    tag: 'Celebration ✨',
-    handwrittenNote: 'Birthday girl with her cakes ✨',
-    defaultFilename: 'ananya_real_1.jpg',
-    url: '/ananya_real_1.jpg',
+    title: 'The Little Birthday Princess',
+    caption: 'That sparkling little tiara and the sweetest innocence that still lights up every room today.',
+    date: '16 December',
+    tag: 'Princess 👑',
+    handwrittenNote: 'Born to wear the crown ✨',
+    defaultFilename: 'IMG-20261215-WA0022_aa197c27.jpg',
+    url: VAISHUUUU_PHOTO_1,
     placeholderBg: 'from-rose-100 via-pink-50 to-amber-50',
   },
   {
     id: 'photo-2',
     type: 'image',
-    title: 'Grace & Whimsy',
-    caption: 'Effortless elegance, twirling with endless joy and radiant smiles.',
-    date: 'Pure Happiness',
-    tag: 'Elegance 🌸',
-    handwrittenNote: 'Twirling through the day 🌸',
-    defaultFilename: 'ananya_real_2.jpg',
-    url: '/ananya_real_2.jpg',
+    title: 'Cutest Little Genius',
+    caption: 'Oversized glasses, pink stripes, and the most heart-melting little expression ever.',
+    date: 'Pure Cutie',
+    tag: 'Adorable 🎀',
+    handwrittenNote: 'Too cute for words 🫶🏻',
+    defaultFilename: 'IMG-20261215-WA0021_1cd90c22.jpg',
+    url: VAISHUUUU_PHOTO_2,
     placeholderBg: 'from-pink-100 via-rose-50 to-purple-50',
-  },
-  {
-    id: 'photo-3',
-    type: 'image',
-    title: 'Double the Sweetness',
-    caption: 'Sweet moments, gentle laughter, and joy that lights up the whole room.',
-    date: 'Unforgettable',
-    tag: 'Celebration 💐',
-    handwrittenNote: 'Two cakes & big smiles 🫶🏻',
-    defaultFilename: 'ananya_real_3.jpg',
-    url: '/ananya_real_3.jpg',
-    placeholderBg: 'from-amber-100 via-rose-50 to-pink-50',
-  },
-  {
-    id: 'photo-4',
-    type: 'image',
-    title: 'Golden Hour Magic',
-    caption: 'Sunlight kissing her curls, catching a genuine, warm, heartwarming look.',
-    date: 'Warm Sunshine',
-    tag: 'Radiance ☀️',
-    handwrittenNote: 'Warm golden sun & love ☀️',
-    defaultFilename: 'ananya_real_4.jpg',
-    url: '/ananya_real_4.jpg',
-    placeholderBg: 'from-amber-100 via-yellow-50 to-rose-50',
-  },
-  {
-    id: 'photo-5',
-    type: 'image',
-    title: 'Soft Peach Serenity',
-    caption: 'A gentle, peaceful moment with soft lighting and a quiet heartwarming smile.',
-    date: 'Sweet Moments',
-    tag: 'Serenity 🎀',
-    handwrittenNote: 'Soft smiles & peace 🌸',
-    defaultFilename: 'ananya_real_5.jpg',
-    url: '/ananya_real_5.jpg',
-    placeholderBg: 'from-orange-100 via-peach-50 to-rose-50',
-  },
-  {
-    id: 'photo-6',
-    type: 'image',
-    title: 'Candid Cinema Smile',
-    caption: 'Looking back over her shoulder, capturing spontaneous laughter and spark.',
-    date: 'Candid Magic',
-    tag: 'Whimsical ✨',
-    handwrittenNote: 'A moment caught in laughter 💫',
-    defaultFilename: 'ananya_real_6.jpg',
-    url: '/ananya_real_6.jpg',
-    placeholderBg: 'from-purple-100 via-pink-50 to-rose-50',
   },
 ];
 
-const STORAGE_KEY = 'vaishuuuu_birthday_media_v5';
+const STORAGE_KEY = 'vaishuuuu_birthday_media_v6';
 
 export class MediaService {
   private static listeners: Array<() => void> = [];
@@ -134,11 +89,11 @@ export class MediaService {
   public static getPhoto(id: string): string {
     const list = this.getMediaList();
     const item = list.find((m) => m.id === id);
-    return item?.url || '/ananya_real_1.jpg';
+    return item?.url || VAISHUUUU_PHOTO_1;
   }
 
   public static getHeroPhoto(): string {
-    return this.getPhoto('photo-1') || '/ananya_real_1.jpg';
+    return this.getPhoto('photo-1') || VAISHUUUU_PHOTO_1;
   }
 
   public static hasAnyPhotos(): boolean {

@@ -46,7 +46,7 @@ app.post('/api/analyze-memory', async (req, res) => {
             },
           },
           {
-            text: `You are generating a heartwarming, poetic birthday compliment for Vaishuuuu, celebrating her birthday on 15 October.
+            text: `You are generating a heartwarming, poetic birthday compliment for Vaishuuuu, celebrating her birthday on 16 December.
 This memory is titled: "${photoTitle}".
 Analyze the photo and generate:
 1. "aura": A 2-4 word poetic aura title (e.g. "Luminous Sunshine & Pure Joy", "Gentle Grace & Radiance")

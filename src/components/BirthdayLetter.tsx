@@ -2,7 +2,17 @@ import React, { useState, useEffect } from 'react';
 import { Mail, Heart, Sparkles, Feather } from 'lucide-react';
 import { sound } from '../utils/audio';
 
-const FULL_LETTER_TEXT = ``;
+const FULL_LETTER_TEXT = `Happy Birthday, Vaishuuuu! 🎂👑💗
+
+Today is 16 December — the day the cutest little princess (with the tiny tiara and those iconic oversized glasses!) came into this world and made it a whole lot brighter.
+
+I hope this new year of your life brings you endless laughter, soft peaceful mornings, big dreams coming true, and people who always remind you how truly special you are.
+
+Never lose that innocent charm, that warm heart, and the smile that makes ordinary days feel effortless and happy.
+
+Keep shining just the way you always do.
+
+Wishing you the sweetest, happiest birthday ever, Vaishuuuu! 🥳✨🫶🏻`;
 
 interface BirthdayLetterProps {
   onBurstConfetti: (x?: number, y?: number) => void;
@@ -127,7 +137,7 @@ export const BirthdayLetter: React.FC<BirthdayLetterProps> = ({ onBurstConfetti 
                   <span>With affection</span>
                   <Heart className="w-3.5 h-3.5 text-rose-500 fill-rose-500" />
                 </span>
-                <span className="font-semibold text-rose-900">15 October</span>
+                <span className="font-semibold text-rose-900">16 December</span>
               </div>
             )}
           </div>
